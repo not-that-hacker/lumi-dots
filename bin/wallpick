@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+pkill -x fuzzel && exit 0
+dir=~/Pictures/Wallpapers
+thumbs=~/.cache/wallthumbs
+mkdir -p "$thumbs"
+shopt -s nullglob nocaseglob
+pick=$(for f in "$dir"/*.{jpg,jpeg,png,webp,gif}; do
+  n=${f##*/}; t="$thumbs/$n.png"
+  [ -f "$t" ] || magick "$f[0]" -thumbnail 200x120^ -gravity center -extent 200x120 "$t" 2>/dev/null
+  printf '%s\0icon\x1f%s\n' "$n" "$t"
+done | fuzzel --dmenu --line-height=80 --lines=7 --width=45 --prompt="wallpaper  ")
+[ -n "$pick" ] && awww img "$dir/$pick" --transition-type grow --transition-duration 1 && ~/.local/bin/theme "$dir/$pick"

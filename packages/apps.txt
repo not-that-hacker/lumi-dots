@@ -1,0 +1,12 @@
+brave-bin
+discord
+vscodium-bin
+spotify-launcher
+libreoffice-fresh
+kdenlive
+btop
+neovim
+lazygit
+github-cli
+nodejs
+npm

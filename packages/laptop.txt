@@ -1,0 +1,11 @@
+intel-ucode
+sof-firmware
+vulkan-intel
+intel-media-driver
+linux-headers
+pipewire-alsa
+pipewire-pulse
+udisks2
+ntfs-3g
+xdg-user-dirs
+unzip

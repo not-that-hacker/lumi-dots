@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+# theme IMAGE : colour kitty, prompt, search box and borders from the wallpaper
+import json, os, re, subprocess, sys
+H = os.path.expanduser
+if len(sys.argv) > 1:
+    subprocess.run(["wal", "-n", "-q", "-s", "-t", "-e", "-i", sys.argv[1] + ("[0]" if sys.argv[1].endswith(".gif") else "")], check=True)
+d = json.load(open(H("~/.cache/wal/colors.json")))
+c = [d["colors"][f"color{i}"] for i in range(16)]
+def mix(a, b, t):
+    return "#" + "".join(f"{round(int(a[i:i+2],16)*(1-t)+int(b[i:i+2],16)*t):02x}" for i in (1,3,5))
+W = "#ffffff"
+bg = mix(mix(c[0], c[4], 0.22), W, 0.04)          # tinted, never pure black
+fg = mix(c[4], W, 0.85)
+acc = [mix(c[i], W, 0.35) for i in range(1, 7)]   # soft accents
+def write(p, s):
+    os.makedirs(os.path.dirname(H(p)), exist_ok=True); open(H(p), "w").write(s)
+
+k = [f"background {bg}", f"foreground {fg}", f"cursor {acc[3]}", f"selection_background {acc[3]}",
+     f"selection_foreground {bg}", f"color0 {mix(bg, W, 0.12)}", f"color8 {mix(bg, W, 0.40)}",
+     f"color7 {fg}", f"color15 {W}"]
+for i, a in enumerate(acc, 1):
+    k += [f"color{i} {a}", f"color{i+8} {mix(a, W, 0.2)}"]
+write("~/.cache/wal/kitty.conf", "\n".join(k) + "\n")
+
+h = lambda x: x[1:]
+write("~/.cache/wal/hypr.lua", f'hl.config({{ general = {{ col = {{ active_border = {{ colors = {{ "rgb({h(acc[3])})", "rgb({h(acc[4])})" }}, angle = 45 }}, inactive_border = "rgb({h(mix(bg, W, 0.12))})" }} }} }})\n')
+write("~/.config/fuzzel/fuzzel.ini", "[main]\nfont=JetBrainsMono Nerd Font:size=12\n[border]\nwidth=2\nradius=10\n[colors]\n"
+      f"background={h(bg)}ee\ntext={h(fg)}ff\ninput={h(fg)}ff\nprompt={h(acc[3])}ff\nmatch={h(acc[2])}ff\n"
+      f"selection={h(mix(bg, acc[3], 0.3))}ff\nselection-text={h(W)}ff\nselection-match={h(acc[2])}ff\nborder={h(acc[3])}ff\n")
+
+src = H("~/.config/starship/starship.toml")
+if os.path.exists(src):
+    pal = {"rosewater": fg, "flamingo": acc[0], "pink": acc[4], "mauve": acc[4], "purple": acc[4], "red": acc[0],
+           "maroon": acc[0], "peach": acc[0], "yellow": acc[2], "green": acc[1], "teal": acc[5], "sky": acc[5],
+           "sapphire": acc[3], "blue": acc[3], "lavender": acc[3], "text": fg, "surface0": mix(bg, W, 0.14),
+           "surface1": mix(bg, W, 0.2), "base": bg, "mantle": bg, "crust": bg}
+    inside, out = False, []
+    for l in open(src).read().split("\n"):
+        if l.startswith("["): inside = l.strip() == "[palettes.catppuccin_mocha]"
+        m = re.match(r"(\w+)\s*=", l)
+        out.append(f"{m[1]} = '{pal[m[1]]}'" if inside and m and m[1] in pal else l)
+    write("~/.cache/wal/starship.toml", "\n".join(out))
+subprocess.run("pkill -USR1 -x kitty; hyprctl reload >/dev/null 2>&1", shell=True)

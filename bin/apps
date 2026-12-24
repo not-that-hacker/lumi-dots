@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+pkill -x rofi && exit 0
+w=~/.cache/wal/kitty.conf
+c() { v=$(awk -v k="$1" '$1==k{print $2}' "$w" 2>/dev/null); echo "${v:-$2}"; }
+bg=$(c background '#1e1e2e'); fg=$(c foreground '#e5e1e4'); ac=$(c color4 '#c7c3e1'); so=$(c color0 '#313244')
+exec rofi -show drun -theme ~/.config/rofi/grid.rasi \
+  -theme-str "* { bg: ${bg}d9; fg: $fg; accent: $ac; soft: ${so}cc; line: ${ac}66; dim: ${fg}66; }"
