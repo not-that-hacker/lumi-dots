@@ -1,0 +1,18 @@
+#!/bin/sh
+# nightlight get | set <kelvin> | on <kelvin> | off <kelvin>
+state="$HOME/.cache/nightlight"
+case "$1" in
+  get) pgrep -x hyprsunset >/dev/null && cat "$state" 2>/dev/null || echo "off 4500" ;;
+  set) hyprctl hyprsunset temperature "$2" >/dev/null; echo "on $2" > "$state" ;;
+  on)
+    pgrep -x hyprsunset >/dev/null || { setsid -f hyprsunset -i >/dev/null 2>&1; sleep 0.4; }
+    for i in 1 2 3 4 5 6 7 8 9 10; do
+      hyprctl hyprsunset temperature $((6500 - (6500 - $2) * i / 10)) >/dev/null; sleep 0.03
+    done
+    echo "on $2" > "$state" ;;
+  off)
+    for i in 1 2 3 4 5 6 7 8 9 10; do
+      hyprctl hyprsunset temperature $(($2 + (6500 - $2) * i / 10)) >/dev/null; sleep 0.03
+    done
+    hyprctl hyprsunset identity >/dev/null; echo "off $2" > "$state" ;;
+esac

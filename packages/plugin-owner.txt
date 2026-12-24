@@ -1,0 +1,1 @@
+/usr/lib/qt6/qml/Caelestia/ is owned by caelestia-shell 2.6.0-1

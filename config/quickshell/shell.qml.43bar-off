@@ -1,0 +1,13 @@
+//@ pragma UseQApplication
+import Quickshell
+import qs.modules.bar
+import qs.modules.sidepanel
+import qs.modules.settings
+import qs.modules.powermenu
+
+ShellRoot {
+    Bar { edge: "left" }
+    SidePanel {}
+    SettingsWindow {}
+    PowerMenu {}
+}

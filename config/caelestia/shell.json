@@ -1,0 +1,85 @@
+{
+    "bar": {
+        "persistent": false,
+        "showOnHover": true,
+        "workspaces": {
+            "shown": 5,
+            "displayType": "text",
+            "label": "",
+            "occupiedLabel": "",
+            "activeLabel": "",
+            "showWindows": false
+        },
+        "entries": [
+            {
+                "id": "logo",
+                "enabled": true
+            },
+            {
+                "id": "workspaces",
+                "enabled": true
+            },
+            {
+                "id": "spacer",
+                "enabled": true
+            },
+            {
+                "id": "clock",
+                "enabled": true
+            },
+            {
+                "id": "spacer",
+                "enabled": true
+            },
+            {
+                "id": "tray",
+                "enabled": true
+            },
+            {
+                "id": "statusIcons",
+                "enabled": true
+            },
+            {
+                "id": "power",
+                "enabled": true
+            }
+        ],
+        "clock": {
+            "showIcon": false,
+            "showDate": true
+        }
+    },
+    "border": {
+        "thickness": 2,
+        "rounding": 12
+    },
+    "background": {
+        "enabled": false
+    },
+    "dashboard": {
+        "enabled": true,
+        "showOnHover": true,
+        "showMedia": false,
+        "showWeather": false
+    },
+    "launcher": {
+        "enabled": false
+    },
+    "session": {
+        "enabled": false
+    },
+    "sidebar": {
+        "enabled": true,
+        "showOnHover": true
+    },
+    "osd": {
+        "enabled": false
+    },
+    "utilities": {
+        "enabled": true,
+        "showOnHover": true
+    },
+    "lock": {
+        "enabled": true
+    }
+}

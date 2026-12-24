@@ -1,0 +1,24 @@
+configuration {
+    modi: "drun,window,filebrowser";
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    drun-display-format: "{name}  <span size='small' alpha='45%'>{generic}</span>";
+    display-drun: "Apps";
+    display-window: "Windows";
+    display-filebrowser: "Files";
+}
+* { font: "JetBrainsMono Nerd Font 11"; background-color: transparent; text-color: @fg; }
+window       { width: 560px; border: 1px; border-radius: 16px; border-color: @line; background-color: @bg; }
+mainbox      { children: [ inputbar, listview, mode-switcher ]; }
+inputbar     { padding: 18px 22px; spacing: 14px; border: 0 0 1px 0; border-color: @line; children: [ prompt, entry ]; }
+prompt       { text-color: @accent; }
+entry        { placeholder: "Search..."; placeholder-color: @dim; }
+listview     { lines: 7; columns: 1; fixed-height: true; scrollbar: false; padding: 10px; spacing: 2px; }
+element      { padding: 9px 12px; spacing: 14px; border-radius: 10px; }
+element selected { background-color: @soft; }
+element-icon { size: 26px; vertical-align: 0.5; }
+element-text { vertical-align: 0.5; text-color: inherit; }
+element selected.normal { text-color: @accent; }
+mode-switcher { padding: 8px 10px; spacing: 6px; border: 1px 0 0 0; border-color: @line; }
+button       { padding: 6px; border-radius: 8px; text-color: @dim; }
+button selected { background-color: @soft; text-color: @accent; }

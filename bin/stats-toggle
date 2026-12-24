@@ -1,0 +1,2 @@
+#!/bin/sh
+pkill -f "[c]lass stats-panel" || exec kitty --class stats-panel -o window_margin_width=8 "$HOME/.local/bin/stats"

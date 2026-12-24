@@ -1,0 +1,7 @@
+{
+  "position": "left",
+  "thickness": 18,
+  "stripFrame": false,
+  "hidden": "settings,netspeed,gputemp,cputemp,cpu,gpu,ram,tasks,notif,weather,night",
+  "layout": "{\"left\":{\"start\":\"ws\",\"midLeft\":\"\",\"center\":\"clock\",\"midRight\":\"\",\"end\":\"tray,media,volume,bright,net,bt,battery,power\"}}"
+}
